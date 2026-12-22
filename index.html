@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Shop Billing System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="brand">
+    <div class="brand-icon">🧾</div>
+    <div>
+      <div class="brand-name" id="shopName">Shree General Store</div>
+      <div class="brand-tag">RETAIL SHOP BILLING SYSTEM</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-view="bill">🧾 New Bill</button>
+    <button class="tab" data-view="products">📦 Products</button>
+    <button class="tab" data-view="bills">🗂 Old Bills</button>
+    <button class="tab" data-view="dashboard">▦ Dashboard</button>
+  </div>
+</nav>
+
+<main>
+  <div id="message" class="message" hidden></div>
+
+  <!-- NEW BILL -->
+  <section id="view-bill" class="view active">
+    <h2 class="page-title">Create Customer Bill</h2>
+    <p class="page-sub">Click a product to add it to the bill. Subtotal, discount,
+      GST and final amount are calculated automatically.</p>
+    <div class="bill-layout">
+      <div class="card">
+        <div class="card-head"><h2>Products</h2></div>
+        <input id="productSearch" class="search" type="text"
+               placeholder="🔍 Search product by name or category...">
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+      <div class="card cart-card">
+        <div class="card-head"><h2>🛒 Current Bill</h2>
+          <button class="link-button" id="clearCart">Clear</button></div>
+        <label>Customer Name</label>
+        <input id="customerName" type="text" placeholder="Walk-in Customer">
+        <label>Customer Phone (optional)</label>
+        <input id="customerPhone" type="text" placeholder="98765 43210">
+        <label>Payment Method</label>
+        <select id="paymentMethod">
+          <option>Cash</option><option>UPI</option><option>Card</option>
+        </select>
+        <div id="cartItems"></div>
+        <div class="bill-inputs">
+          <div><label>Discount %</label>
+            <input id="discountPercent" type="number" min="0" max="100" value="0"></div>
+          <div><label>GST %</label>
+            <input id="gstPercent" type="number" min="0" max="100" value="0"></div>
+        </div>
+        <div class="totals" id="cartTotals"></div>
+        <button class="add-button big full" id="generateBill">Generate Bill</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="view-products" class="view">
+    <h2 class="page-title">📦 Products & Stock</h2>
+    <p class="page-sub">Add products with price and stock. Stock reduces
+      automatically when a bill is generated.</p>
+    <div class="card">
+      <div class="card-head"><h2 id="productFormTitle">Add Product</h2></div>
+      <form id="productForm" class="product-form">
+        <input id="pName" type="text" placeholder="Product name" required>
+        <input id="pCategory" type="text" placeholder="Category">
+        <input id="pPrice" type="number" min="0" step="any" placeholder="Price ₹" required>
+        <input id="pStock" type="number" min="0" step="1" placeholder="Stock qty" required>
+        <button type="submit" class="add-button" id="productSubmit">Add Product</button>
+        <button type="button" class="ghost-button" id="productCancel" hidden>Cancel</button>
+      </form>
+    </div>
+    <div class="card">
+      <input id="stockSearch" class="search" type="text" placeholder="🔍 Search products...">
+      <div id="productTable"></div>
+    </div>
+  </section>
+
+  <!-- OLD BILLS -->
+  <section id="view-bills" class="view">
+    <h2 class="page-title">🗂 Old Bills</h2>
+    <p class="page-sub">Every bill is saved with bill number and date.
+      Search by bill number, customer name, or phone.</p>
+    <div class="card">
+      <input id="billSearch" class="search" type="text"
+             placeholder="🔍 Search bill number / customer / phone...">
+      <div id="billList"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <h2 class="page-title">▦ Shop Dashboard</h2>
+    <p class="page-sub">Today's and this month's sales at a glance.</p>
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="two-col">
+      <div class="card"><div class="card-head"><h2>🏆 Top Selling Products</h2></div>
+        <div id="topProducts"></div></div>
+      <div class="card"><div class="card-head"><h2>⚠️ Low Stock (5 or less)</h2></div>
+        <div id="lowStock"></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- BILL PREVIEW MODAL -->
+<div id="billModal" class="modal" hidden>
+  <div class="modal-box">
+    <div id="billPreview" class="bill-paper"></div>
+    <div class="modal-actions">
+      <button class="add-button" id="printBill">🖨 Print Bill</button>
+      <a class="excel-button" id="downloadPdf" href="#">⬇ PDF</a>
+      <a class="ghost-button" id="downloadTxt" href="#">⬇ Text File</a>
+      <button class="ghost-button" id="closeModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
